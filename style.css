@@ -1,0 +1,264 @@
+:root {
+  --primary: #6c5ce7;
+  --accent: #fd79a8;
+  --glass: rgba(255, 255, 255, 0.15);
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-family: "Inter", sans-serif;
+  background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.glass-card {
+  background: var(--glass);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 30px;
+  padding: 40px;
+  z-index: 10;
+  max-width: 850px;
+  width: 90%;
+  text-align: center;
+  color: white;
+}
+
+.glow-text {
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+  font-size: 2.5rem;
+}
+
+.action-btn {
+  background: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 20px;
+  color: var(--primary);
+}
+
+.main-content {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin-top: 40px;
+  gap: 20px;
+}
+
+.photo-container {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 5px solid white;
+  overflow: hidden;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+.photo-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Cake Logic */
+.cake-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+.wish-banner {
+  background: white;
+  color: var(--primary);
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+.cake {
+  position: relative;
+  width: 180px;
+  height: 120px;
+}
+.cake-layer {
+  position: absolute;
+  width: 100%;
+  height: 50px;
+  border-radius: 50% / 20%;
+}
+.bottom {
+  bottom: 0;
+  background: #6d4c41;
+}
+.middle {
+  bottom: 35px;
+  background: #8d6e63;
+  border-top: 4px solid #fff;
+}
+.top {
+  bottom: 70px;
+  background: #a1887f;
+}
+.cake-plate {
+  width: 240px;
+  height: 40px;
+  background: #fff;
+  border-radius: 50%;
+  margin-top: -15px;
+  opacity: 0.8;
+}
+
+.candle {
+  background: #fff;
+  width: 5px;
+  height: 35px;
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 3px;
+  z-index: 10;
+}
+.fire {
+  width: 7px;
+  height: 20px;
+  background: radial-gradient(#fff, #ffeb3b, #ff9800);
+  border-radius: 50% 50% 20% 20%;
+  position: absolute;
+  top: -20px;
+  left: -1px;
+  filter: drop-shadow(0 0 10px orange);
+  animation: flicker 0.1s infinite alternate;
+}
+.fire.off {
+  opacity: 0;
+  transform: scale(0);
+  transition: 0.4s;
+}
+
+@keyframes flicker {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+
+/* Memory Lane */
+.memory-lane {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  flex-direction: column;
+}
+.sky-area {
+  flex: 2;
+  background: linear-gradient(#1e3799, #a2d9ff);
+  position: relative;
+  overflow: hidden;
+}
+
+/* THE POLAROID CARD - 2/3 Screen Width (approx 65vw) */
+.memory-item {
+  position: absolute;
+  bottom: -600px; /* Start further down because card is larger */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Slowed down to 30 seconds for a better look */
+  animation: riseSlow 15s linear infinite;
+  width: 65vw;
+  max-width: 500px; /* Cap it for very large monitors */
+}
+.balloon-part {
+  width: 100px;
+  height: 130px;
+  border-radius: 50%;
+  box-shadow: inset -10px -10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.polaroid-part {
+  background: white;
+  padding: 15px 15px 50px 15px; /* Thicker bottom for Polaroid look */
+  width: 100%; /* Follows the parent width (65vw) */
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  border-radius: 5px;
+  margin-top: -10px;
+  transform: rotate(-2deg);
+}
+
+.polaroid-part img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1; /* Keeps images square */
+  object-fit: cover;
+  border: 1px solid #ddd;
+}
+@keyframes riseSlow {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  } /* Fade in as it enters */
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-150vh) rotate(5deg);
+    opacity: 0; /* Fade out at the top */
+  }
+}
+
+/* @keyframes rise {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-130vh);
+  }
+} */
+
+.close-btn {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 110;
+  padding: 12px 25px;
+  border-radius: 30px;
+  background: white;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+canvas#confetti {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 1;
+}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fahim's Memories</title>
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; font-family: 'Inter', sans-serif; }
+        
+        /* Deep Sky and Sea Background */
+        .container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            background: #0a3d62;
+        }
+        .sky {
+            flex: 2;
+            background: linear-gradient(to bottom, #1e3799, #a2d9ff);
+            position: relative;
+        }
+        .sea {
+            flex: 1;
+            background: linear-gradient(to top, #071330, #0c2461);
+            position: relative;
+        }
+
+        /* Large Polaroid Card */
+        .memory-item {
+            position: absolute;
+            bottom: -800px;
+            width: 70vw;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: driftUp 35s linear infinite;
+        }
+
+        .balloon {
+            width: 100px; height: 130px; border-radius: 50%;
+            box-shadow: inset -10px -10px 20px rgba(0,0,0,0.2);
+        }
+
+        .polaroid {
+            background: white;
+            padding: 15px 15px 60px 15px;
+            width: 100%;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            transform: rotate(-3deg);
+            margin-top: -10px;
+        }
+
+        .polaroid img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+        }
+
+        /* Motion: Drifting across screen slowly */
+        @keyframes driftUp {
+            0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            50% { transform: translateY(-70vh) translateX(50px) rotate(5deg); }
+            100% { transform: translateY(-160vh) translateX(-50px) rotate(-5deg); opacity: 0; }
+        }
+
+        .back-btn {
+            position: fixed; top: 20px; left: 20px; z-index: 100;
+            background: white; padding: 10px 20px; border-radius: 30px;
+            text-decoration: none; color: #1e3799; font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Back to Main Page -->
+    <a href="index.html" class="back-btn">← Back to Birthday</a>
+
+    <!-- Friendship Music (Add your mp3 file here) -->
+    <audio id="music" loop>
+        <source src="friendship_music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <div class="sky" id="sky"></div>
+        <div class="sea"></div>
+    </div>
+
+    <script>
+        const photos = ["./IMG_0672.jpg", "./IMG_2040.JPG", "./IMG_8225.jpg"];
+        const colors = ['#fd79a8', '#74b9ff', '#55efc4'];
+        const sky = document.getElementById('sky');
+
+        // Play music on first click
+        window.addEventListener('click', () => {
+            document.getElementById('music').play();
+        }, { once: true });
+
+        // Generate the Large Memories
+        photos.forEach((src, i) => {
+            const div = document.createElement('div');
+            div.className = 'memory-item';
+            div.style.left = `${10 + (i * 20)}%`;
+            div.style.animationDelay = `${i * 10}s`;
+
+            div.innerHTML = `
+                <div class="balloon" style="background:${colors[i % 3]}"></div>
+                <div class="polaroid">
+                    <img src="${src}">
+                </div>
+            `;
+            sky.appendChild(div);
+        });
+    </script>
+</body>
+</html>
